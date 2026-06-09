@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Intelligence</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <aside class="panel input-panel">
+          <div class="brand-row">
+            <div class="brand-mark">RI</div>
+            <div>
+              <p class="eyebrow">Resume Intelligence</p>
+              <h1>Parse resumes into clear hiring signals.</h1>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Input type">
+            <button class="tab active" data-tab="upload" type="button">Upload</button>
+            <button class="tab" data-tab="paste" type="button">Paste text</button>
+          </div>
+
+          <form id="uploadForm" class="input-mode active">
+            <label class="drop-zone" for="resumeFile">
+              <input id="resumeFile" type="file" accept=".pdf,.docx,.txt" />
+              <span class="drop-icon">+</span>
+              <strong>Drop a resume here</strong>
+              <small>PDF, DOCX, or TXT under 8 MB</small>
+            </label>
+          </form>
+
+          <form id="textForm" class="input-mode">
+            <label for="resumeText">Resume text</label>
+            <textarea id="resumeText" spellcheck="false"></textarea>
+          </form>
+
+          <label for="jobDescription">Job description</label>
+          <textarea id="jobDescription" class="compact" spellcheck="false"></textarea>
+
+          <div class="actions">
+            <button id="parseBtn" class="primary" type="button">Analyze resume</button>
+            <button id="sampleBtn" class="secondary" type="button">Use sample</button>
+          </div>
+          <p id="statusText" class="status">Ready to analyze a candidate profile.</p>
+        </aside>
+
+        <section class="results">
+          <div class="summary-band">
+            <div>
+              <p class="eyebrow">Candidate</p>
+              <h2 id="candidateName">No resume analyzed yet</h2>
+              <p id="candidateMeta">Upload or paste a resume to see extracted details.</p>
+            </div>
+            <div class="score-grid">
+              <div class="score-card">
+                <span id="profileScore">0</span>
+                <small>Profile strength</small>
+              </div>
+              <div class="score-card">
+                <span id="matchScore">0</span>
+                <small>Job fit</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <article>
+              <strong id="skillsCount">0</strong>
+              <span>skills found</span>
+            </article>
+            <article>
+              <strong id="experienceCount">0</strong>
+              <span>roles detected</span>
+            </article>
+            <article>
+              <strong id="educationCount">0</strong>
+              <span>education entries</span>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel">
+              <div class="section-header">
+                <h3>Skills</h3>
+                <button id="downloadBtn" class="icon-button" type="button" title="Download JSON">JSON</button>
+              </div>
+              <div id="skillsList" class="chips empty">Skills will appear here.</div>
+              <div id="categoryList" class="category-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="section-header">
+                <h3>Job match</h3>
+              </div>
+              <div id="matchDetails" class="empty-state">Add a job description to compare requirements.</div>
+            </section>
+
+            <section class="panel wide">
+              <div class="section-header">
+                <h3>Experience</h3>
+              </div>
+              <div id="experienceList" class="timeline empty-state">Detected roles will appear here.</div>
+            </section>
+
+            <section class="panel wide">
+              <div class="section-header">
+                <h3>Education</h3>
+              </div>
+              <div id="educationList" class="education-list empty-state">Education details will appear here.</div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
